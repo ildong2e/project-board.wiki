@@ -1,4 +1,8 @@
 ```Java
+
+# ArticleController
+
+
     @GetMapping
     public String articles(
             @RequestParam(required = false)SearchType searchType,
@@ -13,5 +17,33 @@
         map.addAttribute("searchTypes", SearchType.values());
         return "articles/index";
     }
+
+
+# Type / SearchType
+
+package com.koreait.projectboard.domain.type;
+
+import lombok.Getter;
+
+public enum SearchType {
+    TITLE("제목"),
+    CONTENT("본문"),
+    ID("유저ID"),
+    NICKNAME("닉네임"),
+    HASHTAG("해시태그");
+
+    @Getter private final String description;
+
+    SearchType(String description){
+        this.description = description;
+    }
+}
+
+# SearchValue
+# Pageable
+# Map
+
+
+
 
 ```
